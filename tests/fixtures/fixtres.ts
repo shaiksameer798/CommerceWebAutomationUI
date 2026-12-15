@@ -20,6 +20,7 @@ import VerifyProductQuantityInCartPage from '../pages/Verify Product quantity in
 
 import CheckoutFlow from '../pages/Checkout Flow'; 
 import { reuse } from '../utils/reuse';
+import { guardAgainstVignette } from '../utils/adGuard';
 
 import { TestData } from '../utils/Product';
 
@@ -43,6 +44,10 @@ type BookingAPIFixture = {
 };
 
 export const test = base.extend<BookingAPIFixture>({
+  page: async ({ page }, use) => {
+    guardAgainstVignette(page);
+    await use(page);
+  },
   login: [async ({ page }, use) => {
     const login = new Login(page);
 
