@@ -26,7 +26,7 @@ export default class AddProductsInCartPage {
     
      await this.page.getByRole('link', { name: 'View Cart' }).click();
      
-     await expect(this.page).toHaveURL('https://automationexercise.com/view_cart');
+     await expect(this.page).toHaveURL(/\/view_cart$/);
     
      const cartdiscriptionLoc:Locator=this.page.locator('.cart_description h4');
 

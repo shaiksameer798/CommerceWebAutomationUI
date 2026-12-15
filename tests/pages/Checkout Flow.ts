@@ -32,17 +32,17 @@ export default class CheckoutFlow {
         await expect(checkout).toBeEnabled();
   this.page.on('console', msg => {
   if (msg.type() === 'error') {
-    console.log('Browser error:', msg.text());
+    Logger.error(`Browser error: ${msg.text()}`);
   }
 });
 
 this.page.on('pageerror', error => {
-  console.log('JavaScript error:', error.message);
+  Logger.error(`JavaScript error: ${error.message}`);
 });
 
 await checkout.click();
 
-console.log('Current URL:', this.page.url());
+Logger.info(`Current URL: ${this.page.url()}`);
 
 await expect(this.page).toHaveURL(/\/checkout$/, {
   timeout: 10000
@@ -55,7 +55,7 @@ await expect(this.page).toHaveURL(/\/checkout$/, {
 
          let delivery:string[] = (await DeliveryAddress.allTextContents()).map(text => text.replace(/\s+/g, ' ').trim());
 
-         console.log(delivery);
+         Logger.info(`Delivery address: ${delivery.join(' ')}`);
 
          await this.reuse.validatedataonCheckoutPage(delivery);
             await expect(DeliveryAddress).toBeVisible();
@@ -67,7 +67,7 @@ await expect(this.page).toHaveURL(/\/checkout$/, {
 
   let bills:string[] = (await BillingAddress.allTextContents()).map(text => text.replace(/\s+/g, ' ').trim());
                
-         console.log(bills);
+         Logger.info(`Billing address: ${bills.join(' ')}`);
 
       await this.reuse.validatedataonCheckoutPage(bills);
             Logger.info("Billing address is visible");
@@ -107,7 +107,7 @@ await expect(this.page).toHaveURL(/\/checkout$/, {
           expect(rs).toBe(expectedProducts[i].price.toString());
              expect(quantity).toBe(expectedProducts[i].quantity.toString());
     
-             console.log(`Validated product: ${expectedProducts[i].name}`);
+
             Logger.info(`Validated product: ${expectedProducts[i].name}`);
             Logger.info(`Validated product price: ${expectedProducts[i].price} and quantity: ${expectedProducts[i].quantity}`);
             Logger.info(`Validated product category: ${expectedProducts[i].category}`);
@@ -150,14 +150,14 @@ await expect(this.page).toHaveURL(/\/checkout$/, {
          {
             let placeOrderButton = this.page.getByRole('link', { name: 'Place Order' })
 
-              expect(placeOrderButton).toBeVisible();
-              expect(placeOrderButton).toBeEnabled();
+              await expect(placeOrderButton).toBeVisible();
+              await expect(placeOrderButton).toBeEnabled();
               Logger.info("Place Order button is visible");
               Logger.info("Place Order button is enabled");
               await placeOrderButton.click();
               Logger.info("Place Order button has been clicked");
 
-              await expect(this.page).toHaveURL("https://automationexercise.com/payment",{timeout: 60000})
+              await expect(this.page).toHaveURL(/\/payment$/,{timeout: 60000})
 
 
 
@@ -240,9 +240,6 @@ Logger.info("Invoice download failure has been validated");
 
     Logger.info("Invoice file exists and is not empty");
 const fileContent = fs.readFileSync(filePath, 'utf-8');
-
-console.log("Invoice File Content:");
-console.log(fileContent);
 
 Logger.info(`Invoice Content: ${fileContent}`);
 

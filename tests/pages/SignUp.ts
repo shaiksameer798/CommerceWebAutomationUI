@@ -1,5 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
-import Logger from '../utils/Logger.ts';
+import Logger from '../utils/Logger';
+import { credentials } from '../utils/env';
 
 import SignupData from '../data/Signupdata.json';
 export default class SignUp {
@@ -11,8 +12,8 @@ export default class SignUp {
 
      async RegisterUser()
      {
-  await this.page.goto('https://automationexercise.com/', {
-  waitUntil: 'networkidle'
+  await this.page.goto('/', {
+  waitUntil: 'domcontentloaded'
 });
         await this.page.getByRole('link',{
 
@@ -20,9 +21,8 @@ export default class SignUp {
         }).click();
 
 
-         expect(this.page.url()).toContain("https://automationexercise.com/login");
+         await expect(this.page).toHaveURL(/\/login/);
 
-console.log(await this.page.context().cookies());
          await expect(this.page.getByText('New User Signup!')).toBeVisible();
 
 await this.page.locator('input[data-qa="signup-name"]').fill(`${SignupData.firstName} ${SignupData.lastName}`);
@@ -37,29 +37,17 @@ await this.page
   .locator('input[data-qa="signup-email"]')
   .fill(email);
 
-console.log(await this.page.context().cookies());
     await this.page.getByRole('button', { name: 'Signup' }).click();
 
        
     await expect(this.page.getByRole('heading', { name: 'Enter Account Information' })).toBeVisible();
 
 
-    await this.page.getByRole('textbox', { name: 'Password' }).fill('Sameer@123');
+    await this.page.getByRole('textbox', { name: 'Password' }).fill(credentials.password);
 
 
     Logger.info('Selecting newsletter and special offers preferences');
     await this.page.getByRole('checkbox', { name: 'Sign up for our newsletter!' }).check();
-
-
-await this.page.screenshot({ path: 'before-checkbox.png' });
-
-const count = await this.page
-  .getByRole('checkbox', {
-    name: 'Receive special offers from our partners!'
-  })
-  .count();
-
-console.log('Checkbox Count:', count);
 
     Logger.info('Selecting special offers preference');
    const partnerCheckbox = this.page.getByRole('checkbox', {
@@ -108,16 +96,12 @@ await partnerCheckbox.check({ force: true });
 
 
 
-        expect(this.page.url()).toContain("https://automationexercise.com/account_created");
+        await expect(this.page).toHaveURL(/\/account_created/);
 
         await expect(this.page.getByRole('heading', { name: 'Account Created!' })).toBeVisible();
 
 
         await this.page.getByRole('link', { name: 'Continue' }).click();
-    
-       await this.page.pause();
-
-
     }
 
 }

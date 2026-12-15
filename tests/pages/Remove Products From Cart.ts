@@ -15,7 +15,7 @@ export default class removeproduct{
     await this.page.getByRole('link', { name: 'Products' }).click();
 
    
-    await expect(this.page).toHaveURL('https://automationexercise.com/products');
+    await expect(this.page).toHaveURL(/\/products$/);
 
     await expect(this.page.getByText('All Products')).toBeVisible();
 

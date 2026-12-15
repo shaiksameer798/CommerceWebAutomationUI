@@ -1,18 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
 import dotenv from 'dotenv';
-dotenv.config();
-const result = dotenv.config();
+dotenv.config({ quiet: true });
 
-console.log(result);
-console.log("BASE_URL:", process.env.BASE_URL);
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+const baseURL = process.env.BASE_URL ?? 'https://automationexercise.com';
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -28,15 +19,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
-
-//  workers:2,
-
-
-  //Retry Locally
-
-  // retries:3,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : 1,
+  workers: 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [['html'],['github']],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -90,7 +73,7 @@ export default defineConfig({
  use: {
   headless: !!process.env.CI,
   ignoreHTTPSErrors: true,
-   baseURL: 'https://automationexercise.com',
+   baseURL,
   
    
   launchOptions: {

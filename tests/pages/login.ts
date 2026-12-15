@@ -18,7 +18,7 @@ export default class Login {
 
         const maxAttempts = 5;
         for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-            await this.page.goto('https://automationexercise.com/', {
+            await this.page.goto('/', {
                 waitUntil: 'domcontentloaded'
             });
 
@@ -36,7 +36,7 @@ export default class Login {
             await this.page.waitForTimeout(5000 * attempt);
         }
 
-        expect(this.page.url()).toContain('https://automationexercise.com/login');
+        await expect(this.page).toHaveURL(/\/login/);
 
 
         await expect(this.page.getByText('Login to your account')).toBeVisible();

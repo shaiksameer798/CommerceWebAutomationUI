@@ -1,4 +1,5 @@
 import { Page, expect, Locator } from '@playwright/test';
+import Logger from '../utils/Logger';
 
 export  default class ProductPage {
   readonly page: Page;
@@ -14,7 +15,7 @@ export  default class ProductPage {
 await this.page.getByRole('link', { name: 'Products' }).click();
 
    
-    await expect(this.page).toHaveURL('https://automationexercise.com/products');
+    await expect(this.page).toHaveURL(/\/products$/);
 
     await expect(this.page.getByText('All Products')).toBeVisible();
 
@@ -27,16 +28,14 @@ await this.page.getByRole('link', { name: 'Products' }).click();
    const cleaned = a.map(text =>
   text.replace(/\s+/g, ' ').trim()
 );
-   console.log(cleaned);
-
-   console.log(a.length);
+   Logger.info(`Products listed (${a.length}): ${cleaned.join(', ')}`);
 
 
 
 
     await this.page.getByRole('link', { name: 'View Product' }).first().click();
 
-    await expect(this.page).toHaveURL("https://automationexercise.com/product_details/1");
+    await expect(this.page).toHaveURL(/\/product_details\/1$/);
 
 
         await expect(this.page.getByAltText('ecommerce website products').first()).toBeVisible();
@@ -52,8 +51,6 @@ await expect(
         await expect(this.page.getByText('Condition: New')).toBeVisible();
         await expect(this.page.getByText('Brand: Polo')).toBeVisible();
         await expect(this.page.getByText('Rs. 500')).toBeVisible();
-
-      await this.page.pause();
    }
 
     

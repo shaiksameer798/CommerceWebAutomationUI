@@ -1,4 +1,5 @@
 import { Page, expect, Locator } from '@playwright/test';
+import Logger from '../utils/Logger';
 
 
 export default class SearchProductPage {
@@ -17,7 +18,7 @@ export default class SearchProductPage {
     await this.page.getByRole('link', { name: 'Products' }).click();
 
    
-    await expect(this.page).toHaveURL('https://automationexercise.com/products');
+    await expect(this.page).toHaveURL(/\/products$/);
 
     await expect(this.page.getByText('All Products')).toBeVisible();
 
@@ -38,18 +39,18 @@ this.page.locator('.features_items').isVisible();
      const names:Locator=this.page.locator('.single-products p');
      let  titles:String[]=await names.allTextContents();
 
-     console.log(titles);
+     Logger.info(`Search results: ${titles.join(', ')}`);
      for(let i of titles)
      {
 
      
         if(i.toLocaleLowerCase().includes(product.toLocaleLowerCase()))
         {
-   console.log(`Found matching product: ${i}`);
+   Logger.info(`Found matching product: ${i}`);
         }
         else
         {
-          console.log(`No match for product: ${i}`);
+          Logger.info(`No match for product: ${i}`);
         }
 
      }

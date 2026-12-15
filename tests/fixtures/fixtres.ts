@@ -21,6 +21,7 @@ import VerifyProductQuantityInCartPage from '../pages/Verify Product quantity in
 import CheckoutFlow from '../pages/Checkout Flow'; 
 import { reuse } from '../utils/reuse';
 import { guardAgainstVignette } from '../utils/adGuard';
+import { credentials } from '../utils/env';
 
 import { TestData } from '../utils/Product';
 
@@ -51,7 +52,7 @@ export const test = base.extend<BookingAPIFixture>({
   login: [async ({ page }, use) => {
     const login = new Login(page);
 
-   await login.LoginUser("sameer1796306824902@gmail.com", "Sameer@123");
+   await login.LoginUser(credentials.email, credentials.password);
 
            
     await use(login);

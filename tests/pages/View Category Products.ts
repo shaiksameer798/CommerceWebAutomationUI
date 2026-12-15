@@ -33,7 +33,7 @@ export default class ViewCategoryProducts {
         for (const s of this.categoryNames) {
              Logger.info(`Validating category: ${s}`);
              let lowerCase=s.charAt(0)+s.slice(1).toLowerCase();
-             console.log(lowerCase);
+
              await this.page.locator(`a[data-parent="#accordian"][href='#${lowerCase}']`).click();
             let subcategories: Locator = this.page.locator(`div[id="${lowerCase}"] li a`);
             const subcategoryCount = await subcategories.count();
@@ -173,16 +173,4 @@ Logger.info('Product image loaded successfully');
         async getCategoryNames() {
 
         }
-
-
-
-    // async pausePage() {
-    //     await this.page.pause();
-
-
-    // }
-
-
-
-
 }
