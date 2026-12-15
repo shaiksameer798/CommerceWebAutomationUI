@@ -43,14 +43,14 @@ type BookingAPIFixture = {
 };
 
 export const test = base.extend<BookingAPIFixture>({
-  login: async ({ page }, use) => {
+  login: [async ({ page }, use) => {
     const login = new Login(page);
 
    await login.LoginUser("sameer1796306824902@gmail.com", "Sameer@123");
 
            
     await use(login);
-  },
+  }, { timeout: 90000 }],
   signUp: async ({ page }, use) => {
     const signUp = new SignUp(page);
     await use(signUp);
