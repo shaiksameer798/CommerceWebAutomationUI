@@ -48,7 +48,7 @@ export default class ViewCategoryProducts {
                   let title=this.page.locator('.title.text-center');
                   Logger.info(`Page title: ${await title.innerText()}`);
                 const expectedTitle = `${s} - ${subcategoryName} PRODUCTS`;
-                 await expect(title).toHaveText(new RegExp(`^${expectedTitle}$`, 'i'));
+                 await expect(title).toHaveText(expectedTitle, { ignoreCase: true });
        const products = this.page.locator('.single-products > .productinfo.text-center');
 
         const count = await products.count();
