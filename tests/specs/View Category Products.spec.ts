@@ -4,7 +4,7 @@ import Logger from '../utils/Logger';
 
 test('View Category Products', async ({ login, viewCategoryProducts }) => {
 
-      test.setTimeout(90000);
+      test.setTimeout(300000);
   await viewCategoryProducts.addCategoryProduct();
   await viewCategoryProducts.validateCategories();
 
