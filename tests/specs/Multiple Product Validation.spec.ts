@@ -16,6 +16,8 @@ test('Validate multiple products', async ({ login,reuse,multipleProductValidatio
     // await reuse.validateMultipleProducts();
 
 
+    await reuse.removecallproducts();
+    await reuse.navigateproductpage();
     testData.products = await reuse.validateMultipleProducts();
 
     await multipleProductValidation.multipleProductsValidation(testData.products);
