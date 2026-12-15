@@ -88,7 +88,7 @@ export default defineConfig({
   //   reuseExistingServer: !process.env.CI,
   // },
  use: {
-  headless: false,
+  headless: !!process.env.CI,
   ignoreHTTPSErrors: true,
    baseURL: 'https://automationexercise.com',
   
