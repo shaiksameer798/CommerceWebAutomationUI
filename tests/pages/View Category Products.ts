@@ -29,6 +29,21 @@ export default class ViewCategoryProducts {
         }
     }
 
+      // The site sometimes serves an error/overload page at the right URL; reload instead of waiting out the test timeout
+      private async ensurePageLoaded(title: Locator, href: string) {
+        const maxAttempts = 4;
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+            if (await title.waitFor({ state: 'visible', timeout: 10000 }).then(() => true, () => false)) return;
+
+            if (attempt === maxAttempts) {
+                throw new Error(`Category page ${href} did not load its title after ${maxAttempts} attempts`);
+            }
+            Logger.info(`Category page ${href} did not load, reloading (attempt ${attempt}/${maxAttempts})`);
+            await this.page.waitForTimeout(3000 * attempt);
+            await this.page.goto(href, { waitUntil: 'domcontentloaded' });
+        }
+      }
+
       async validateCategories() {
         for (const s of this.categoryNames) {
              Logger.info(`Validating category: ${s}`);
@@ -46,6 +61,7 @@ export default class ViewCategoryProducts {
                    expect(hrefs).not.toBeNull();
                    await expect(this.page).toHaveURL(new RegExp(`${hrefs!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));           
                   let title=this.page.locator('.title.text-center');
+                  await this.ensurePageLoaded(title, hrefs!);
                   Logger.info(`Page title: ${await title.innerText()}`);
                 const expectedTitle = `${s} - ${subcategoryName} PRODUCTS`;
                  await expect(title).toHaveText(expectedTitle, { ignoreCase: true });
