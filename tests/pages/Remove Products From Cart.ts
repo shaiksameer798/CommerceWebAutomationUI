@@ -1,4 +1,7 @@
 import { Page, expect, Locator } from '@playwright/test';
+import Logger from '../utils/Logger';
+import { reuse } from '../utils/reuse';
+import { Product } from '../utils/Product';
 
 
 export default class removeproduct{
@@ -59,6 +62,33 @@ export default class removeproduct{
         }).toPass({ timeout: 60000 });
 
         await this.page.goto('/');
+     }
+
+     // Cart changes from earlier tests can land late on the server and remove items added afterwards,
+     // so add the products, check the cart really holds them, and start over if it doesn't
+     async fillCartFresh(reuse: reuse): Promise<Product[]>
+     {
+        const maxAttempts = 3;
+        for (let attempt = 1; ; attempt++) {
+            await this.clearCart();
+            const products = await reuse.validateMultipleProducts();
+
+            const rows = this.page.locator("tr[id*='product-']");
+            await expect(async () => {
+                await this.page.goto('/view_cart');
+                await expect(rows.first()).toBeVisible({ timeout: 5000 });
+            }).toPass({ timeout: 45000 });
+            const names = (await rows.locator('.cart_description h4').allTextContents()).map(n => n.trim());
+            const expected = products.map(p => p.name);
+
+            if (JSON.stringify(names) === JSON.stringify(expected)) return products;
+
+            if (attempt === maxAttempts) {
+                throw new Error(`Cart does not match added products after ${maxAttempts} attempts. Expected: ${expected.join(', ')}. Found: ${names.join(', ')}`);
+            }
+            Logger.info(`Cart mismatch (found: ${names.join(', ')}), restarting cart setup (attempt ${attempt}/${maxAttempts})`);
+            await this.page.waitForTimeout(3000 * attempt);
+        }
      }
 
 

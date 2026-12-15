@@ -8,8 +8,7 @@ test("Checkout Flow", { tag: ['@sanity', '@regression'] }, async({login, checkou
 
 
     test.setTimeout(120000);
-    await removeProductFromCart.clearCart();
-    testData.products = await reuse.validateMultipleProducts();
+    testData.products = await removeProductFromCart.fillCartFresh(reuse);
     await checkoutFlow.proceedToCheckout();
     await checkoutFlow.OrderCommentValidation();
     await checkoutFlow.PlaceOrderValidation();

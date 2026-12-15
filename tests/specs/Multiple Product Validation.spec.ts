@@ -16,9 +16,7 @@ test('Validate multiple products', { tag: ['@regression'] }, async ({ login,reus
     // await reuse.validateMultipleProducts();
 
 
-    await removeProductFromCart.clearCart();
-
-    testData.products = await reuse.validateMultipleProducts();
+    testData.products = await removeProductFromCart.fillCartFresh(reuse);
 
     await multipleProductValidation.multipleProductsValidation(testData.products);
 
