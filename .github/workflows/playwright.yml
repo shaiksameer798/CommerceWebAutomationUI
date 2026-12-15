@@ -5,6 +5,12 @@ on:
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+    inputs:
+      suite:
+        description: Test suite to run
+        type: choice
+        default: regression
+        options: [smoke, sanity, regression]
 concurrency:
   group: playwright-${{ github.ref }}
   cancel-in-progress: true
@@ -27,7 +33,7 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps chromium
     - name: Run Playwright tests
-      run: npm run test
+      run: npx playwright test --grep "@${{ github.event.inputs.suite || 'regression' }}"
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:

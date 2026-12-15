@@ -3,7 +3,7 @@
 import { test } from '../fixtures/fixtres';
 
 
-test(" Checkout Flow", async({login, checkoutFlow,reuse,removeProductFromCart,testData})=>
+test("Checkout Flow", { tag: ['@sanity', '@regression'] }, async({login, checkoutFlow,reuse,removeProductFromCart,testData})=>
 {
 
 

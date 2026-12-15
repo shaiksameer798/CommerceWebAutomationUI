@@ -2,7 +2,7 @@ import { test } from '../fixtures/fixtres';
 
 
 
-test('Search Product', async ({ login,searchProductPage }) => {
+test('Search Product', { tag: ['@sanity', '@regression'] }, async ({ login,searchProductPage }) => {
 
 
      await searchProductPage.navigateproductpage();

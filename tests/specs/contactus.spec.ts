@@ -5,7 +5,7 @@ import { test } from '../fixtures/fixtres';
 
 
 
-test("Contact Us form and logout", async ({ login, contactUsForm,logout }) => {
+test("Contact Us form and logout", { tag: ['@regression'] }, async ({ login, contactUsForm,logout }) => {
 
 
    await contactUsForm.contactUs();

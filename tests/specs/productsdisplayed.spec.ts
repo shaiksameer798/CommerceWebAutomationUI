@@ -1,6 +1,6 @@
 import { test } from '../fixtures/fixtres';
 
-test('products are displayed', async ({ login, productPage }) => {
+test('products are displayed', { tag: ['@smoke', '@regression'] }, async ({ login, productPage }) => {
     await productPage.allproducts();
 
 
