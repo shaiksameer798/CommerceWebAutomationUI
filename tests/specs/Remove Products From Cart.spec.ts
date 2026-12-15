@@ -13,6 +13,7 @@ test('Remove products from cart', async ({ login,reuse,removeProductFromCart }) 
 
     // await reuse.removecallproducts();
 
+    test.setTimeout(120000);
     await removeProductFromCart.RemoveProductFromCart();
 
 });

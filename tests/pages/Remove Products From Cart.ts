@@ -26,7 +26,8 @@ export default class removeproduct{
      {
 
         await this.page.getByRole('link', { name: ' Cart' }).click();
-        
+        await expect(this.page).toHaveURL(/\/view_cart/);
+
   let roestoremove=this.page.locator("tr[id*='product-']");
 
 
@@ -35,10 +36,18 @@ export default class removeproduct{
           while(rowCount>0)
           {
 
-            await roestoremove.first().locator('.cart_quantity_delete').click(); // Wait for the row to be removed
+            await roestoremove.first().locator('.cart_quantity_delete').click();
+            await expect(roestoremove).toHaveCount(rowCount - 1);
             rowCount = await roestoremove.count();
           }
 
+     }
+
+     // Empties the shared account's cart and returns to the home page
+     async clearCart()
+     {
+        await this.RemoveProductFromCart();
+        await this.page.goto('/');
      }
 
 
