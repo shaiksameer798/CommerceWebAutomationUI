@@ -8,7 +8,7 @@ console.log(result);
 console.log("BASE_URL:", process.env.BASE_URL);
 /**
  * Read environment variables from file.
- * https://www.npmjs.com/package/dotenv
+ * https://github.com/motdotla/dotenv
  */
 // import dotenv from 'dotenv';
 // import path from 'path';
