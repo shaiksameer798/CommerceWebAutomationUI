@@ -198,9 +198,14 @@ while (await rows.count() > 0) {
 });
     
     
-           await this.page.getByRole('button', {name: 'Add to cart'}).click();
+           const addToCart = this.page.getByRole('button', {name: 'Add to cart'});
+           await expect(async () => {
+               const added = this.page.waitForResponse(res => res.url().includes('/add_to_cart/'), { timeout: 10000 });
+               await addToCart.click();
+               await added;
+           }).toPass({ timeout: 60000 });
 
-await this.page.waitForSelector('#cartModal.show',{ state: 'visible' });
+await expect(this.page.locator('#cartModal')).toBeVisible();
 
 await this.page.getByRole('button', { name: 'Continue Shopping' }).click();
          

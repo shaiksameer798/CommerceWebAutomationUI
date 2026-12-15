@@ -15,7 +15,7 @@ export default class Login {
 
 
         await this.page.goto('https://automationexercise.com/', {
-            waitUntil: 'networkidle'
+            waitUntil: 'domcontentloaded'
         });
 
         await this.page.getByRole('link', {
