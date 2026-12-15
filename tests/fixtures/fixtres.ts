@@ -17,8 +17,15 @@ import SearchProductPage from '../pages/Search Product';
 import AddProductsInCartPage from '../pages/Add Products in Cart';
 
 import VerifyProductQuantityInCartPage from '../pages/Verify Product quantity in Cart'; 
+
+import CheckoutFlow from '../pages/Checkout Flow'; 
 import { reuse } from '../utils/reuse';
+
+import { TestData } from '../utils/Product';
+
+import ViewCategoryProducts from '../pages/View Category Products'; 
 type BookingAPIFixture = {
+  viewCategoryProducts: ViewCategoryProducts;
   login: Login;
   signUp: SignUp;
   logout: Logout;
@@ -30,7 +37,9 @@ type BookingAPIFixture = {
   verifyProductQuantityInCartPage: VerifyProductQuantityInCartPage;
   multipleProductValidation: MultipleProductValidation;
   reuse: reuse;
+  testData: TestData;
   removeProductFromCart: removeproduct;
+  checkoutFlow: CheckoutFlow;
 };
 
 export const test = base.extend<BookingAPIFixture>({
@@ -82,8 +91,20 @@ export const test = base.extend<BookingAPIFixture>({
     const reuseInstance = new reuse(page);
     await use(reuseInstance);
   },
+  testData: async ({ page }, use) => {
+    const testData = new TestData();
+    await use(testData);
+  },
   removeProductFromCart: async ({ page }, use) => {
     const removeProductFromCart = new removeproduct(page);
     await use(removeProductFromCart);
+  },
+  checkoutFlow: async ({ page , reuse: reuseInstance, testData }, use) => {
+    const checkoutFlow = new CheckoutFlow(page, reuseInstance, testData);
+    await use(checkoutFlow);
+  },
+  viewCategoryProducts: async ({ page }, use) => {
+    const viewCategoryProducts = new ViewCategoryProducts(page);
+    await use(viewCategoryProducts);
   },
 });

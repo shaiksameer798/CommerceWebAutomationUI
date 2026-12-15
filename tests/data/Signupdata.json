@@ -1,0 +1,11 @@
+{
+  "firstName": "Sameer",
+  "lastName": "Shaik",
+  "company": "Test Company",
+  "address": "Los Angeles California 90001",
+  "city": "Hyderabad",
+  "state": "Telangana",
+  "zipCode": "90001",
+  "country": "India",
+  "mobileNumber": "1234567890"
+}

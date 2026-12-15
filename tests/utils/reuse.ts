@@ -1,13 +1,11 @@
 
 import { Page, Locator, expect } from '@playwright/test';
-
 import { Product } from './Product';
 export class reuse {
 
 
-
+   
           page: Page;
-
           constructor(page: Page) {
               this.page = page;
           }
@@ -16,10 +14,7 @@ export class reuse {
      {
 
     await this.page.getByRole('link', { name: 'Products' }).click();
-
-   
     await expect(this.page).toHaveURL('https://automationexercise.com/products');
-
     await expect(this.page.getByText('All Products')).toBeVisible();
 
 
@@ -161,6 +156,11 @@ while (await rows.count() > 0) {
     
 
     }
+
+
+
+
+
      async validateMultipleProducts():Promise<Product[]> {
         const links = this.page.getByRole('link', { name: 'View Product' });
         const count = Math.min(await links.count(), 5);
@@ -182,10 +182,6 @@ while (await rows.count() > 0) {
              await this.page.goto(hrefs[i],{
                 waitUntil: 'domcontentloaded'
              });
-           
-            
-           
-          
             const info = this.page.locator('.product-information');
             await expect(info.locator('h2')).toBeVisible();
     
@@ -194,7 +190,7 @@ while (await rows.count() > 0) {
             const price = await info.locator('span', { hasText: 'Rs.' }).last().textContent();
             const quantity = await this.page.locator('#quantity').inputValue();
     
-          products.push({
+        products.push({
     category: rawCategory?.replace('Category:', '').trim() ?? '',
     name: name?.trim() ?? '',
     price: parseFloat(price?.replace('Rs.', '').trim() ?? '0'),
@@ -202,9 +198,12 @@ while (await rows.count() > 0) {
 });
     
     
-            await this.page.getByRole('button', { name: 'Add to cart' }).click();
-            await expect(this.page.getByText('Your product has been added to cart.')).toBeVisible();
+           await this.page.getByRole('button', {name: 'Add to cart'}).click();
+
+await this.page.waitForSelector('#cartModal.show',{ state: 'visible' });
+
 await this.page.getByRole('button', { name: 'Continue Shopping' }).click();
+         
     
     
         }
@@ -213,6 +212,54 @@ await this.page.getByRole('button', { name: 'Continue Shopping' }).click();
 
         return products;
     }
+
+
+
+
+    async validatedataonCheckoutPage(data:string[])
+    {
+        const addressText = data.join(' ');
+
+    expect(addressText).toContain('Sameer Shaik');
+    expect(addressText).toContain('Test Company');
+    expect(addressText).toContain('Hyderabad');
+    expect(addressText).toContain('90001');
+    expect(addressText).toContain('India');
+    expect(addressText).toContain('1234567890');
+
+    }
+
+
+
+
+
+
+      async multipleProductsValidation(expectedProducts: Product[])
+     {
+
+    const rows=this.page.locator("tr[id*='product-']");
+    const rowcount=await rows.count();
+
+       for(let i=0;i<rowcount;i++)
+       {
+
+        const row = rows.nth(i);
+
+      await  expect( row.locator(".cart_description h4")).toHaveText(expectedProducts[i].name)
+await expect(row.locator('.cart_description p')).toHaveText(expectedProducts[i].category.replace('Category:', '').trim());
+
+        let price = await row.locator(".cart_price p").textContent();
+        let rs = price?.replace('Rs.', '').trim();
+        let quantity = await row.locator(".cart_quantity button").textContent();
+    
+      expect(rs).toBe(expectedProducts[i].price.toString());
+         expect(quantity).toBe(expectedProducts[i].quantity.toString());
+
+        
+       }
+          
+     }
+     
 
 
 

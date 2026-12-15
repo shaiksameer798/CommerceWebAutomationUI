@@ -1,5 +1,7 @@
 import { Page, Locator, expect } from '@playwright/test';
 import Logger from '../utils/Logger.ts';
+
+import SignupData from '../data/Signupdata.json';
 export default class SignUp {
 
 
@@ -23,7 +25,7 @@ export default class SignUp {
 console.log(await this.page.context().cookies());
          await expect(this.page.getByText('New User Signup!')).toBeVisible();
 
-await this.page.locator('input[data-qa="signup-name"]').fill('shaik sameer');
+await this.page.locator('input[data-qa="signup-name"]').fill(`${SignupData.firstName} ${SignupData.lastName}`);
 
 
 
@@ -70,35 +72,35 @@ await partnerCheckbox.check({ force: true });
 
 
     Logger.info('Filling in First Name');
-    await this.page.getByRole('textbox', { name: 'First name ' }).fill('Sameer');
+    await this.page.getByRole('textbox', { name: 'First name ' }).fill(`${SignupData.firstName}`);
 
 
     Logger.info('Filling in Last Name');
-    await this.page.getByRole('textbox', { name: 'Last name ' }).fill('Shaik');
+    await this.page.getByRole('textbox', { name: 'Last name ' }).fill(`${SignupData.lastName}`);
 
 
 
     Logger.info('Filling in company and address information');
-    await this.page.locator('input[data-qa="company"]').fill('Test Company');
+    await this.page.locator('input[data-qa="company"]').fill(`${SignupData.company}`);
 
 
 
-    await this.page.locator('[data-qa="address"]').fill('Hyderabad');
+    await this.page.locator('[data-qa="address"]').fill(`${SignupData.address}`);
 
     Logger.info('Filling in state information');
-    await this.page.locator('input[data-qa="state"]').fill('California');
+    await this.page.locator('input[data-qa="state"]').fill(`${SignupData.state}`);
 
 
 
     Logger.info('Filling in city information');
-    await this.page.locator('input[data-qa="city"]').fill('Los Angeles');
+    await this.page.locator('input[data-qa="city"]').fill(`${SignupData.city}`);
 
     Logger.info('Filling in zipcode information');
-    await this.page.locator('input[data-qa="zipcode"]').fill('90001');
+    await this.page.locator('input[data-qa="zipcode"]').fill(`${SignupData.zipCode}`);
 
 
     Logger.info('Filling in mobile number information');
-    await this.page.locator('input[data-qa="mobile_number"]').fill('1234567890');
+    await this.page.locator('input[data-qa="mobile_number"]').fill(`${SignupData.mobileNumber}`);
 
 
     Logger.info('Creating account');

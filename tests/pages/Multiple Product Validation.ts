@@ -9,25 +9,12 @@ export default class MultipleProductValidation {
         this.page = page;
     }
 
-
-
-   
-       
-
      async multipleProductsValidation(expectedProducts: Product[])
      {
 
     await this.page.getByRole('link', { name: ' Cart' }).click();
-
-
-
-
     const rows=this.page.locator("tr[id*='product-']");
-
     const rowcount=await rows.count();
-
-
-
 
        for(let i=0;i<rowcount;i++)
        {

@@ -4,3 +4,9 @@ export interface Product {
   quantity: number;
   category: string;
 }
+
+export class TestData{
+
+
+  products: Product[] = [];
+}
