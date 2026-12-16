@@ -70,6 +70,10 @@ await expect(this.page).toHaveURL(/\/checkout$/, {
          Logger.info(`Billing address: ${bills.join(' ')}`);
 
       await this.reuse.validatedataonCheckoutPage(bills);
+
+      // Each account has its own saved address, so check delivery and billing agree instead of one fixed address
+      const withoutHeading = (lines: string[]) => lines.join(' ').replace(/^Your (delivery|billing) address \./i, '').trim();
+      expect(withoutHeading(delivery)).toBe(withoutHeading(bills));
             Logger.info("Billing address is visible");
 
 

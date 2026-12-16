@@ -13,6 +13,13 @@ export default class Login {
         return this.page.getByRole('heading', { name: /heavy load/i }).isVisible();
       }
 
+      // Tests start with a saved session; log in through the UI only if it is missing or was ended by a logout
+      async ensureLoggedIn(username:string,password:string){
+        await this.page.goto('/', { waitUntil: 'domcontentloaded' });
+        if (!(await this.isSiteOverloaded()) && await this.page.getByText('Logged in as').isVisible()) return;
+        await this.LoginUser(username, password);
+      }
+
       private async attemptLogin(username:string,password:string): Promise<boolean> {
         await this.page.goto('/', { waitUntil: 'domcontentloaded' });
         if (await this.isSiteOverloaded()) return false;

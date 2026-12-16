@@ -20,8 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BASE_URL: https://automationexercise.com
-      USER_EMAIL: ${{ secrets.USER_EMAIL }}
-      USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+      USER1_EMAIL: ${{ secrets.USER1_EMAIL }}
+      USER1_PASSWORD: ${{ secrets.USER1_PASSWORD }}
+      USER2_EMAIL: ${{ secrets.USER2_EMAIL }}
+      USER2_PASSWORD: ${{ secrets.USER2_PASSWORD }}
+      USER3_EMAIL: ${{ secrets.USER3_EMAIL }}
+      USER3_PASSWORD: ${{ secrets.USER3_PASSWORD }}
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4

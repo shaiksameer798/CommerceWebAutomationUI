@@ -8,9 +8,9 @@ function required(name: string): string {
 
 export const credentials = {
   get email() {
-    return required('USER_EMAIL');
+    return process.env.USER1_EMAIL ?? required('USER_EMAIL');
   },
   get password() {
-    return required('USER_PASSWORD');
+    return process.env.USER1_PASSWORD ?? required('USER_PASSWORD');
   },
 };

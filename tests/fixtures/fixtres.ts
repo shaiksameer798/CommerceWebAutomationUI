@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+import { test as base, accountFor } from './auth.fixture';
 
 import Login from '../pages/login';
 import removeproduct from '../pages/Remove Products From Cart';
@@ -21,7 +21,6 @@ import VerifyProductQuantityInCartPage from '../pages/Verify Product quantity in
 import CheckoutFlow from '../pages/Checkout Flow'; 
 import { reuse } from '../utils/reuse';
 import { guardAgainstVignette } from '../utils/adGuard';
-import { credentials } from '../utils/env';
 
 import { TestData } from '../utils/Product';
 
@@ -49,12 +48,12 @@ export const test = base.extend<BookingAPIFixture>({
     guardAgainstVignette(page);
     await use(page);
   },
-  login: [async ({ page }, use) => {
+  login: [async ({ page }, use, testInfo) => {
     const login = new Login(page);
+    const account = accountFor(testInfo.parallelIndex);
 
-   await login.LoginUser(credentials.email, credentials.password);
+    await login.ensureLoggedIn(account.email, account.password);
 
-           
     await use(login);
   }, { timeout: 90000 }],
   signUp: async ({ page }, use) => {

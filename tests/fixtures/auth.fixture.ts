@@ -7,20 +7,21 @@ type WorkerFixtures = {
   workerStorageState: string;
 };
 
-const accounts = [
-  {
-    email: process.env.USER1_EMAIL!,
-    password: process.env.USER1_PASSWORD!
-  },
-  {
-    email: process.env.USER2_EMAIL!,
-    password: process.env.USER2_PASSWORD!
-  },
-  {
-    email: process.env.USER3_EMAIL!,
-    password: process.env.USER3_PASSWORD!
+function accounts() {
+  return [1, 2, 3].map(n => ({
+    email: process.env[`USER${n}_EMAIL`]!,
+    password: process.env[`USER${n}_PASSWORD`]!
+  }));
+}
+
+// One account per parallel worker, so tests running at the same time never share a cart
+export function accountFor(parallelIndex: number) {
+  const account = accounts()[parallelIndex];
+  if (!account?.email || !account?.password) {
+    throw new Error(`Account missing for worker ${parallelIndex}. Set USER${parallelIndex + 1}_EMAIL and USER${parallelIndex + 1}_PASSWORD.`);
   }
-];
+  return account;
+}
 
 export const test = base.extend<{}, WorkerFixtures>({
 
@@ -31,11 +32,7 @@ export const test = base.extend<{}, WorkerFixtures>({
     async ({ browser }, use, workerInfo) => {
 
       const id = workerInfo.parallelIndex;
-      const account = accounts[id];
-
-      if (!account?.email || !account?.password) {
-        throw new Error(`Account missing for worker ${id}`);
-      }
+      const account = accountFor(id);
 
       const authFile = path.join(
         workerInfo.project.outputDir,
@@ -51,8 +48,10 @@ export const test = base.extend<{}, WorkerFixtures>({
         recursive: true
       });
 
+      // browser.newPage() does not inherit the project's baseURL, which the page objects rely on
       const page = await browser.newPage({
-        storageState: undefined
+        storageState: undefined,
+        baseURL: workerInfo.project.use.baseURL
       });
 
       try {
@@ -65,7 +64,8 @@ export const test = base.extend<{}, WorkerFixtures>({
 
         // Verify authentication before saving
         await expect(
-          page.getByText('Logged in as')
+          page.getByText('Logged in as'),
+          `Login failed for USER${id + 1}. Check USER${id + 1}_EMAIL and USER${id + 1}_PASSWORD in .env (or the GitHub secrets).`
         ).toBeVisible();
 
         await page.context().storageState({
