@@ -2,7 +2,7 @@ import { test } from '../fixtures/fixtres';
 
 
 
-test('Remove products from cart', { tag: ['@sanity', '@regression'] }, async ({ login,reuse,removeProductFromCart }) => {
+test('Remove products from cart', { tag: ['@cart', '@sanity', '@regression'] }, async ({ login,reuse,removeProductFromCart }) => {
     
 
     // await reuse.navigateproductpage();

@@ -10,6 +10,7 @@
     "test:smoke": "playwright test --grep @smoke",
     "test:sanity": "playwright test --grep @sanity",
     "test:regression": "playwright test --grep @regression",
+    "test:cart": "playwright test --grep @cart",
     "test:ui": "playwright test --ui",
     "report": "playwright show-report"
   },

@@ -6,7 +6,7 @@ import Logger from '../utils/Logger';
 
 test.setTimeout(120000);
 
-test('Validate multiple products', { tag: ['@regression'] }, async ({ login,reuse,multipleProductValidation,removeProductFromCart,testData,checkoutFlow }) => {
+test('Validate multiple products', { tag: ['@cart', '@regression'] }, async ({ login,reuse,multipleProductValidation,removeProductFromCart,testData,checkoutFlow }) => {
 
 
 
