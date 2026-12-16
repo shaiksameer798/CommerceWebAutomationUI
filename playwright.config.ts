@@ -13,6 +13,7 @@ export default defineConfig({
 // grep: /@sanity/,
   // timeout:40000
   testDir: './tests',
+  globalSetup: './tests/utils/global-setup.ts',
   /* Run tests in files in parallel */
    fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -72,6 +73,8 @@ export default defineConfig({
   // },
  use: {
   headless: !!process.env.CI,
+  actionTimeout: 15000,
+  navigationTimeout: 45000,
   ignoreHTTPSErrors: true,
    baseURL,
   

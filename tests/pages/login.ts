@@ -39,17 +39,23 @@ export default class Login {
         return !(await this.isSiteOverloaded());
       }
 
-      // The site sometimes serves a "heavy load (queue full)" page at any step; restart the login flow after a pause
+      // The site sometimes serves a "heavy load (queue full)" page or hangs a page at any step; restart the login flow after a pause
       async LoginUser(username:string,password:string){
 
         const maxAttempts = 5;
+        let lastError: unknown;
         for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-            if (await this.attemptLogin(username, password)) return;
+            try {
+                if (await this.attemptLogin(username, password)) return;
+                lastError = new Error(`Site still under heavy load after ${maxAttempts} attempts`);
+            } catch (error) {
+                lastError = error;
+            }
 
             if (attempt === maxAttempts) {
-                throw new Error(`Site still under heavy load after ${maxAttempts} attempts`);
+                throw lastError;
             }
-            console.log(`Site under heavy load, restarting login (attempt ${attempt}/${maxAttempts})`);
+            console.log(`Login did not complete, restarting login (attempt ${attempt}/${maxAttempts})`);
             await this.page.waitForTimeout(5000 * attempt);
         }
       }

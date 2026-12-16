@@ -35,9 +35,10 @@ export const test = base.extend<{}, WorkerFixtures>({
       const id = workerInfo.parallelIndex;
       const account = accountFor(id);
 
+      // Kept outside test-results (Playwright's output folder); global setup clears it at the start of every run
       const authFile = path.join(
-        workerInfo.project.outputDir,
-        `.auth/${id}.json`
+        process.cwd(),
+        `playwright/.auth/${id}.json`
       );
 
       if (fs.existsSync(authFile)) {

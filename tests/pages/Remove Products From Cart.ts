@@ -55,13 +55,13 @@ export default class removeproduct{
         const rows = this.page.locator("tr[id*='product-']");
 
         await expect(async () => {
-            await this.page.goto('/view_cart');
+            await this.page.goto('/view_cart', { waitUntil: 'domcontentloaded' });
             await this.deleteAllCartRows();
-            await this.page.goto('/view_cart');
+            await this.page.goto('/view_cart', { waitUntil: 'domcontentloaded' });
             await expect(rows).toHaveCount(0, { timeout: 3000 });
         }).toPass({ timeout: 60000 });
 
-        await this.page.goto('/');
+        await this.page.goto('/', { waitUntil: 'domcontentloaded' });
      }
 
      // Cart changes from earlier tests can land late on the server and remove items added afterwards,
@@ -75,7 +75,7 @@ export default class removeproduct{
 
             const rows = this.page.locator("tr[id*='product-']");
             await expect(async () => {
-                await this.page.goto('/view_cart');
+                await this.page.goto('/view_cart', { waitUntil: 'domcontentloaded' });
                 await expect(rows.first()).toBeVisible({ timeout: 5000 });
             }).toPass({ timeout: 45000 });
             const names = (await rows.locator('.cart_description h4').allTextContents()).map(n => n.trim());

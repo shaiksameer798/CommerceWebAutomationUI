@@ -1,4 +1,4 @@
-import { Page, expect } from '@playwright/test';
+import { Page, expect, test } from '@playwright/test';
 import Logger from '../utils/Logger';
 
 import fs from 'node:fs';
@@ -72,7 +72,7 @@ await expect(this.page).toHaveURL(/\/checkout$/, {
       await this.reuse.validatedataonCheckoutPage(bills);
 
       // Each account has its own saved address, so check delivery and billing agree instead of one fixed address
-      const withoutHeading = (lines: string[]) => lines.join(' ').replace(/^Your (delivery|billing) address \./i, '').trim();
+      const withoutHeading = (lines: string[]) => lines.join(' ').replace(/^Your (delivery|billing) address\s*\.?\s*/i, '').trim();
       expect(withoutHeading(delivery)).toBe(withoutHeading(bills));
             Logger.info("Billing address is visible");
 
@@ -225,12 +225,8 @@ await expect(
 expect(failure).toBeNull();
 Logger.info("Invoice download failure has been validated");
 
-    // Create folder if it doesn't exist
-    const downloadDir = path.join(process.cwd(), 'test-results');
-    fs.mkdirSync(downloadDir, { recursive: true });
-
-    // Generate file path
-    const filePath = path.join( downloadDir, download.suggestedFilename());
+    // Each test gets its own output folder, so parallel tests never share the invoice file
+    const filePath = test.info().outputPath(download.suggestedFilename());
 
     // Save downloaded invoice
     await download.saveAs(filePath);
