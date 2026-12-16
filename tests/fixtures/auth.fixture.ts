@@ -1,5 +1,6 @@
 import { test as base, expect } from '@playwright/test';
 import Login from '../pages/login';
+import removeproduct from '../pages/Remove Products From Cart';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -68,6 +69,9 @@ export const test = base.extend<{}, WorkerFixtures>({
           `Login failed for USER${id + 1}. Check USER${id + 1}_EMAIL and USER${id + 1}_PASSWORD in .env (or the GitHub secrets).`
         ).toBeVisible();
 
+        // Leftover items from earlier runs must not affect this account's tests
+        await new removeproduct(page).clearCart();
+
         await page.context().storageState({
           path: authFile
         });
@@ -77,7 +81,7 @@ export const test = base.extend<{}, WorkerFixtures>({
 
       await use(authFile);
     },
-    { scope: 'worker' }
+    { scope: 'worker', timeout: 180000 }
   ]
 });
 
