@@ -24,7 +24,12 @@ import { guardAgainstVignette } from '../utils/adGuard';
 
 import { TestData } from '../utils/Product';
 
+
+
 import ViewCategoryProducts from '../pages/View Category Products'; 
+
+
+  import VerifyBrandSidebarAndBrandNavigation from '../pages/Verify Brand Sidebar and Brand Navigation'; 
 type BookingAPIFixture = {
   viewCategoryProducts: ViewCategoryProducts;
   login: Login;
@@ -41,6 +46,7 @@ type BookingAPIFixture = {
   testData: TestData;
   removeProductFromCart: removeproduct;
   checkoutFlow: CheckoutFlow;
+  verifyBrandSidebarAndBrandNavigation: VerifyBrandSidebarAndBrandNavigation;
 };
 
 export const test = base.extend<BookingAPIFixture>({
@@ -112,4 +118,8 @@ export const test = base.extend<BookingAPIFixture>({
     const viewCategoryProducts = new ViewCategoryProducts(page);
     await use(viewCategoryProducts);
   },
+  verifyBrandSidebarAndBrandNavigation: async ({ page }, use) => {
+    const verifyBrandSidebarAndBrandNavigation = new VerifyBrandSidebarAndBrandNavigation(page);
+    await use(verifyBrandSidebarAndBrandNavigation);
+  }
 });
