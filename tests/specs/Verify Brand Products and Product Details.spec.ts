@@ -1,7 +1,7 @@
 import { test } from '../fixtures/fixtres';
 
 
- test ("Verify Brand Products and Product Details", async ({ page ,login, verifyBrandSidebarAndBrandNavigation ,reuse , verifyBrandProductsAndProductDetails })=>{
+ test ("Verify Brand Products and Product Details", { tag: ['@regression'] }, async ({ page ,login, verifyBrandSidebarAndBrandNavigation ,reuse , verifyBrandProductsAndProductDetails })=>{
 
 
 

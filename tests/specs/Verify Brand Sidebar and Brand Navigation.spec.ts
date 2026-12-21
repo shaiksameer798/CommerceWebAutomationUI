@@ -1,6 +1,6 @@
 import { test } from '../fixtures/fixtres';
 
-test('Add brand products to cart', async ({ page ,login, verifyBrandSidebarAndBrandNavigation ,reuse}) => {
+test('Add brand products to cart', { tag: ['@regression'] }, async ({ page ,login, verifyBrandSidebarAndBrandNavigation ,reuse}) => {
 
 
 
