@@ -29,7 +29,9 @@ import { TestData } from '../utils/Product';
 import ViewCategoryProducts from '../pages/View Category Products'; 
 
 
-  import VerifyBrandSidebarAndBrandNavigation from '../pages/Verify Brand Sidebar and Brand Navigation'; 
+  import VerifyBrandSidebarAndBrandNavigation from '../pages/Verify Brand Sidebar and Brand Navigation';
+  
+  import VerifyBrandProductsAndProductDetails from '../pages/Verify Brand Products and Product Details'; 
 type BookingAPIFixture = {
   viewCategoryProducts: ViewCategoryProducts;
   login: Login;
@@ -47,6 +49,7 @@ type BookingAPIFixture = {
   removeProductFromCart: removeproduct;
   checkoutFlow: CheckoutFlow;
   verifyBrandSidebarAndBrandNavigation: VerifyBrandSidebarAndBrandNavigation;
+  verifyBrandProductsAndProductDetails: VerifyBrandProductsAndProductDetails;
 };
 
 export const test = base.extend<BookingAPIFixture>({
@@ -121,5 +124,10 @@ export const test = base.extend<BookingAPIFixture>({
   verifyBrandSidebarAndBrandNavigation: async ({ page }, use) => {
     const verifyBrandSidebarAndBrandNavigation = new VerifyBrandSidebarAndBrandNavigation(page);
     await use(verifyBrandSidebarAndBrandNavigation);
-  }
+  },
+  verifyBrandProductsAndProductDetails: async ({ page }, use) => {
+    const verifyBrandProductsAndProductDetails = new VerifyBrandProductsAndProductDetails(page);
+    await use(verifyBrandProductsAndProductDetails);
+  },
+  
 });

@@ -46,6 +46,40 @@ const name = (await brand.textContent())?.trim();
  
   }
 
+ await expect(branditems.first()).toBeVisible();
+
+  await expect(branditems.first()).toBeEnabled();
+
+  let selectedbranname=(await branditems.nth(5).textContent())?.trim() ?? "";
+
+
+
+  const brandName = selectedbranname.replace(/^\(\d+\)\s*/, "").trim();
+
+console.log(brandName);
+
+   await branditems.nth(5).click();
+const brandLink = this.page.locator('.brands-name li a').nth(5);
+
+const href = await brandLink.getAttribute('href');
+
+expect(href).toBeTruthy();
+   const actualURL = new URL(this.page.url());
+
+expect(decodeURIComponent(actualURL.pathname))
+  .toBe(decodeURIComponent(href!));
+
+
+await expect(this.page.getByRole('heading', {name: `Brand - ${brandName} Products`, exact: true})).toBeVisible();
+   await this.page.pause();
+
+await expect(this.page.locator('.brands_products'),'Brands sidebar should remain visible after brand navigation').toBeVisible();
+
+await expect(this.page.locator('.brands_products h2')).toHaveText('Brands');
+
+
+   
+
 
 }
 
