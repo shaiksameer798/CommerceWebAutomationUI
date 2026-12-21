@@ -58,20 +58,17 @@ const name = (await brand.textContent())?.trim();
 
 console.log(brandName);
 
-   await branditems.nth(5).click();
-const brandLink = this.page.locator('.brands-name li a').nth(5);
+const selectedHref = await branditems.nth(5).getAttribute('href');
 
-const href = await brandLink.getAttribute('href');
+expect(selectedHref).toBeTruthy();
 
-expect(href).toBeTruthy();
-   const actualURL = new URL(this.page.url());
+await branditems.nth(5).click();
 
-expect(decodeURIComponent(actualURL.pathname))
-  .toBe(decodeURIComponent(href!));
-
+await this.page.waitForURL(
+  url => decodeURIComponent(url.pathname) === decodeURIComponent(selectedHref!)
+);
 
 await expect(this.page.getByRole('heading', {name: `Brand - ${brandName} Products`, exact: true})).toBeVisible();
-   await this.page.pause();
 
 await expect(this.page.locator('.brands_products'),'Brands sidebar should remain visible after brand navigation').toBeVisible();
 
