@@ -2,7 +2,7 @@
 
 Smoke      = quickest check that the app works at all (3 tests)
 Sanity     = main shopping flow check (5 tests)
-Regression = all tests (10 tests)
+Regression = all end-to-end tests (12 tests)
 
 YES = the test runs in that suite
 
@@ -19,8 +19,10 @@ YES = the test runs in that suite
   8 | Validate multiple products      |   -   |   -    |    YES     | Long end-to-end flow (about 37 seconds).
   9 | View Category Products          |   -   |   -    |    YES     | Slowest test (about 40 seconds).
  10 | Contact Us form and logout      |   -   |   -    |    YES     | Lower-priority feature.
+ 11 | Verify Brand Products           |   -   |   -    |    YES     | Brand pages and product cards.
+ 12 | Add brand products to cart      |   -   |   -    |    YES     | Brand sidebar and navigation.
 ----|---------------------------------|-------|--------|------------|-------------------------------------------
-    | TOTAL TESTS                     |   3   |   5    |    10      |
+    | TOTAL TESTS                     |   3   |   5    |    12      |
 ```
 
 ## Spec file for each test
@@ -38,6 +40,8 @@ YES = the test runs in that suite
   8 | Validate multiple products      | tests/specs/Multiple Product Validation.spec.ts
   9 | View Category Products          | tests/specs/View Category Products.spec.ts
  10 | Contact Us form and logout      | tests/specs/contactus.spec.ts
+ 11 | Verify Brand Products           | tests/specs/Verify Brand Products and Product Details.spec.ts
+ 12 | Add brand products to cart      | tests/specs/Verify Brand Sidebar and Brand Navigation.spec.ts
 ```
 
 ## How to run a suite
@@ -51,4 +55,4 @@ Regression  | npm run test:regression
 ```
 
 On GitHub: open the Actions tab, click "Run workflow", choose the suite.
-Every push runs Regression (all tests).
+Every push runs Regression.
