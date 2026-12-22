@@ -2,7 +2,7 @@
 
 Smoke      = quickest check that the app works at all (3 tests)
 Sanity     = main shopping flow check (5 tests)
-Regression = all end-to-end tests (12 tests)
+Regression = all tests (15 tests)
 
 YES = the test runs in that suite
 
@@ -21,8 +21,11 @@ YES = the test runs in that suite
  10 | Contact Us form and logout      |   -   |   -    |    YES     | Lower-priority feature.
  11 | Verify Brand Products           |   -   |   -    |    YES     | Brand pages and product cards.
  12 | Add brand products to cart      |   -   |   -    |    YES     | Brand sidebar and navigation.
+ 13 | Category without annotations    |   -   |   -    |    YES     | Checks the category assertion helper.
+ 14 | Category with Google annotation |   -   |   -    |    YES     | Checks ad text is ignored.
+ 15 | Incorrect category is rejected  |   -   |   -    |    YES     | Checks wrong text still fails.
 ----|---------------------------------|-------|--------|------------|-------------------------------------------
-    | TOTAL TESTS                     |   3   |   5    |    12      |
+    | TOTAL TESTS                     |   3   |   5    |    15      |
 ```
 
 ## Spec file for each test
@@ -42,6 +45,9 @@ YES = the test runs in that suite
  10 | Contact Us form and logout      | tests/specs/contactus.spec.ts
  11 | Verify Brand Products           | tests/specs/Verify Brand Products and Product Details.spec.ts
  12 | Add brand products to cart      | tests/specs/Verify Brand Sidebar and Brand Navigation.spec.ts
+ 13 | Category without annotations    | tests/specs/Product Category Validation.spec.ts
+ 14 | Category with Google annotation | tests/specs/Product Category Validation.spec.ts
+ 15 | Incorrect category is rejected  | tests/specs/Product Category Validation.spec.ts
 ```
 
 ## How to run a suite
