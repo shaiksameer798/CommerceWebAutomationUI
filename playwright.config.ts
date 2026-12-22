@@ -81,6 +81,16 @@ export default defineConfig({
    
   launchOptions: {
     slowMo: 20,
+    // Google ads rewrite page text into ad links and cover the page, so keep their hosts from resolving
+    args: [
+      '--host-resolver-rules=' + [
+        '*.googlesyndication.com',
+        '*.doubleclick.net',
+        '*.googleadservices.com',
+        '*.adtrafficquality.google',
+        'fundingchoicesmessages.google.com',
+      ].map(host => `MAP ${host} ~NOTFOUND`).join(','),
+    ],
   },
 
   trace:'retain-on-failure',

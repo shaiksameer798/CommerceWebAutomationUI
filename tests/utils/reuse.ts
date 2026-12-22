@@ -71,9 +71,17 @@ export class reuse {
 
   }
 
+     // The site sometimes serves a "heavy load (queue full)" page instead of the content; load it again
+     private async gotoUntilVisible(url: string, content: Locator) {
+        await expect(async () => {
+            await this.page.goto(url, { waitUntil: 'domcontentloaded' });
+            await expect(content).toBeVisible();
+        }).toPass({ intervals: [2000, 5000, 10000], timeout: 45000 });
+     }
+
      async validateMultipleProducts():Promise<Product[]> {
-        await this.page.goto('/products', { waitUntil: 'domcontentloaded' });
         const links = this.page.getByRole('link', { name: 'View Product' });
+        await this.gotoUntilVisible('/products', links.first());
         const count = Math.min(await links.count(), 5);
 
         const hrefs: string[] = [];
@@ -87,11 +95,8 @@ export class reuse {
         for (let i = 0; i < count; i++) {
     
             
-             await this.page.goto(hrefs[i],{
-                waitUntil: 'domcontentloaded'
-             });
             const info = this.page.locator('.product-information');
-            await expect(info.locator('h2')).toBeVisible();
+            await this.gotoUntilVisible(hrefs[i], info.locator('h2'));
     
             const rawCategory = await info.locator('p', { hasText: 'Category' }).textContent();
             const name = await info.locator('h2').textContent();
@@ -110,7 +115,7 @@ export class reuse {
     
            const addToCart = this.page.getByRole('button', {name: 'Add to cart'});
            await expect(async () => {
-               const added = this.page.waitForResponse(res => res.url().includes('/add_to_cart/'), { timeout: 10000 });
+               const added = this.page.waitForResponse(res => res.url().includes('/add_to_cart/') && res.ok(), { timeout: 10000 });
                await addToCart.click();
                await added;
            }).toPass({ timeout: 60000 });

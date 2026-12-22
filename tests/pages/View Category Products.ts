@@ -36,9 +36,9 @@ export default class ViewCategoryProducts {
             if (await title.waitFor({ state: 'visible', timeout: 10000 }).then(() => true, () => false)) return;
 
             if (attempt === maxAttempts) {
-                throw new Error(`Category page ${href} did not load its title after ${maxAttempts} attempts`);
+                throw new Error(`Page ${href} did not load its content after ${maxAttempts} attempts`);
             }
-            Logger.info(`Category page ${href} did not load, reloading (attempt ${attempt}/${maxAttempts})`);
+            Logger.info(`Page ${href} did not load, reloading (attempt ${attempt}/${maxAttempts})`);
             await this.page.waitForTimeout(3000 * attempt);
             await this.page.goto(href, { waitUntil: 'domcontentloaded' });
         }
@@ -90,12 +90,13 @@ export default class ViewCategoryProducts {
 
 await expect.poll(
   async () => {
-    return await image.evaluate(
-      (img: HTMLImageElement) =>
-        img.complete &&
-        img.naturalWidth > 0 &&
-        img.naturalHeight > 0
-    );
+    return await image.evaluate((img: HTMLImageElement) => {
+      if (!img.complete) return false;
+      if (img.naturalWidth > 0 && img.naturalHeight > 0) return true;
+      // The overloaded site answers some images with 503; request a failed one again
+      img.src = img.src;
+      return false;
+    });
   },
   {
     message: 'Waiting for product image to load successfully',
@@ -141,6 +142,7 @@ Logger.info('Product image loaded successfully');
         await expect(this.page).toHaveURL(
           /\/product_details\/\d+/
         );
+        await this.ensurePageLoaded(this.page.locator('.product-information'), this.page.url());
 
         // Read actual category from product details
         const actualCategoryText = await this.page

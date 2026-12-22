@@ -128,7 +128,8 @@ await expect(this.page).toHaveURL(/\/checkout$/, {
            Logger.info(`Total sum of all products: ${sum}`);
 
 
-           let total = await this.page.locator("//h4[normalize-space()='Total Amount']/ancestor::tr//p[contains(@class,'cart_total_price')]").textContent();
+           // The total row is the only one without a product id
+           let total = await this.page.locator("#cart_info tbody tr:not([id]) .cart_total_price").textContent();
           let totalAmount = total?.replace('Rs.', '').trim();
           expect(totalAmount).toBe(sum.toString());
            Logger.info(`Total amount displayed on checkout page: ${totalAmount}`);
