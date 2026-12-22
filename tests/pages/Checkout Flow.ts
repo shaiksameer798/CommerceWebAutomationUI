@@ -93,10 +93,10 @@ await expect(this.page).toHaveURL(/\/checkout$/, {
     
       
         const rows=this.page.locator("tr[id*='product-']");
-        const rowcount=await rows.count();
+        await expect(rows).toHaveCount(expectedProducts.length);
     
         let sum:number = 0;
-           for(let i=0;i<rowcount;i++)
+           for(let i=0;i<expectedProducts.length;i++)
            {
     
             const row = rows.nth(i);

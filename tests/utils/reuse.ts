@@ -72,6 +72,7 @@ export class reuse {
   }
 
      async validateMultipleProducts():Promise<Product[]> {
+        await this.page.goto('/products', { waitUntil: 'domcontentloaded' });
         const links = this.page.getByRole('link', { name: 'View Product' });
         const count = Math.min(await links.count(), 5);
 
@@ -95,7 +96,9 @@ export class reuse {
             const rawCategory = await info.locator('p', { hasText: 'Category' }).textContent();
             const name = await info.locator('h2').textContent();
             const price = await info.locator('span', { hasText: 'Rs.' }).last().textContent();
-            const quantity = await this.page.locator('#quantity').inputValue();
+            const quantityInput = this.page.locator('#quantity');
+            await quantityInput.fill('1');
+            const quantity = await quantityInput.inputValue();
     
         products.push({
     category: rawCategory?.replace('Category:', '').trim() ?? '',

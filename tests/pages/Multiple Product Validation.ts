@@ -1,4 +1,4 @@
-import { Locator, Page, expect } from '@playwright/test';
+import { Page, expect } from '@playwright/test';
 
 import { Product } from '../utils/Product';
 
@@ -14,9 +14,9 @@ export default class MultipleProductValidation {
 
     await this.page.getByRole('link', { name: ' Cart' }).click();
     const rows=this.page.locator("tr[id*='product-']");
-    const rowcount=await rows.count();
+    await expect(rows).toHaveCount(expectedProducts.length);
 
-       for(let i=0;i<rowcount;i++)
+       for(let i=0;i<expectedProducts.length;i++)
        {
 
         const row = rows.nth(i);

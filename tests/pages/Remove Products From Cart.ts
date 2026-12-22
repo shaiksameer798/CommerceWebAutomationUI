@@ -79,14 +79,25 @@ export default class removeproduct{
                 await expect(rows.first()).toBeVisible({ timeout: 5000 });
             }).toPass({ timeout: 45000 });
             const names = (await rows.locator('.cart_description h4').allTextContents()).map(n => n.trim());
-            const expected = products.map(p => p.name);
+            const quantities = (await rows.locator('.cart_quantity button').allTextContents()).map(q => parseInt(q.trim(), 10));
+            const expectedNames = products.map(p => p.name);
+            const expectedQuantities = products.map(p => p.quantity);
+            const namesMatch = JSON.stringify(names) === JSON.stringify(expectedNames);
+            const quantitiesMatch = JSON.stringify(quantities) === JSON.stringify(expectedQuantities);
 
-            if (JSON.stringify(names) === JSON.stringify(expected)) return products;
+            if (namesMatch && quantitiesMatch) return products;
 
             if (attempt === maxAttempts) {
-                throw new Error(`Cart does not match added products after ${maxAttempts} attempts. Expected: ${expected.join(', ')}. Found: ${names.join(', ')}`);
+                throw new Error(
+                    `Cart does not match added products after ${maxAttempts} attempts. ` +
+                    `Expected names: ${expectedNames.join(', ')}; found names: ${names.join(', ')}. ` +
+                    `Expected quantities: ${expectedQuantities.join(', ')}; found quantities: ${quantities.join(', ')}`
+                );
             }
-            Logger.info(`Cart mismatch (found: ${names.join(', ')}), restarting cart setup (attempt ${attempt}/${maxAttempts})`);
+            Logger.info(
+                `Cart mismatch (names: ${names.join(', ')}; quantities: ${quantities.join(', ')}), ` +
+                `restarting cart setup (attempt ${attempt}/${maxAttempts})`
+            );
             await this.page.waitForTimeout(3000 * attempt);
         }
      }
