@@ -6,6 +6,7 @@ import path from 'node:path';
 
 import { reuse } from '../utils/reuse';
 import { Product, TestData } from '../utils/Product';
+import { expectProductCategory } from '../utils/productAssertions';
 import product from './product';
 
 export default class CheckoutFlow {
@@ -102,7 +103,7 @@ await expect(this.page).toHaveURL(/\/checkout$/, {
             const row = rows.nth(i);
     
           await  expect( row.locator(".cart_description h4")).toHaveText(expectedProducts[i].name)
-    await expect(row.locator('.cart_description p')).toHaveText(expectedProducts[i].category.replace('Category:', '').trim());
+    await expectProductCategory(row.locator('.cart_description p'), expectedProducts[i].category);
     
             let price = await row.locator(".cart_price p").textContent();
             let rs = price?.replace('Rs.', '').trim();
