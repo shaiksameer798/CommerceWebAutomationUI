@@ -11,11 +11,14 @@ export default class VerifyBrandProductsAndProductDetails {
     let brandFound = false;
     for (const brand of await brandItems.all()) {
       const href = await brand.getAttribute('href');
-      if (href?.includes(product)) {
-        await brand.click();
-        brandFound = true;
-        break;
-      }
+  if (
+  href &&
+  decodeURIComponent(href.split('/').pop() ?? '') === product
+) {
+  await brand.click();
+  brandFound = true;
+  break;
+}
     }
     expect(brandFound, `Brand "${product}" should exist in the sidebar`).toBe(true);
 
@@ -29,7 +32,7 @@ export default class VerifyBrandProductsAndProductDetails {
     }
   }
 
-  async productDetails() {
+  async validateBrandProductCards() {
     const products: Locator = this.page.locator('.features_items .productinfo');
     await expect(products).not.toHaveCount(0);
 
@@ -50,6 +53,14 @@ export default class VerifyBrandProductsAndProductDetails {
       const price = (await priceLocator.textContent())?.trim() ?? '';
       expect(price).toMatch(/^Rs\.\s*\d+(\.\d{1,2})?$/);
       expect(Number(price.replace('Rs.', '').trim())).toBeGreaterThan(0);
+
+      await expect(product.getByText('Add to cart')).toBeVisible();
+
     }
+
+
+    await expect(this.page.locator('.brands_products')).toBeVisible();
+
+
   }
 }

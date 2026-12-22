@@ -32,6 +32,7 @@ import ViewCategoryProducts from '../pages/View Category Products';
   import VerifyBrandSidebarAndBrandNavigation from '../pages/Verify Brand Sidebar and Brand Navigation';
   
   import VerifyBrandProductsAndProductDetails from '../pages/Verify Brand Products and Product Details'; 
+
 type BookingAPIFixture = {
   viewCategoryProducts: ViewCategoryProducts;
   login: Login;
