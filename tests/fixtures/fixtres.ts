@@ -33,6 +33,7 @@ import ViewCategoryProducts from '../pages/View Category Products';
   
   import VerifyBrandProductsAndProductDetails from '../pages/Verify Brand Products and Product Details'; 
 
+  import AddReviewOnProduct from '../pages/Add review on product';
 type BookingAPIFixture = {
   viewCategoryProducts: ViewCategoryProducts;
   login: Login;
@@ -51,6 +52,7 @@ type BookingAPIFixture = {
   checkoutFlow: CheckoutFlow;
   verifyBrandSidebarAndBrandNavigation: VerifyBrandSidebarAndBrandNavigation;
   verifyBrandProductsAndProductDetails: VerifyBrandProductsAndProductDetails;
+  addReviewOnProduct: AddReviewOnProduct;
 };
 
 export const test = base.extend<BookingAPIFixture>({
@@ -117,6 +119,10 @@ export const test = base.extend<BookingAPIFixture>({
   checkoutFlow: async ({ page , reuse: reuseInstance, testData }, use) => {
     const checkoutFlow = new CheckoutFlow(page, reuseInstance, testData);
     await use(checkoutFlow);
+  },
+  addReviewOnProduct: async ({ page }, use) => {
+    const addReviewOnProduct = new AddReviewOnProduct(page);
+    await use(addReviewOnProduct);
   },
   viewCategoryProducts: async ({ page }, use) => {
     const viewCategoryProducts = new ViewCategoryProducts(page);

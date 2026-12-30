@@ -2,7 +2,7 @@
 
 Smoke      = quickest check that the app works at all (3 tests)
 Sanity     = main shopping flow check (5 tests)
-Regression = all tests (15 tests)
+Regression = all tests (16 tests)
 
 YES = the test runs in that suite
 
@@ -24,8 +24,9 @@ YES = the test runs in that suite
  13 | Category without annotations    |   -   |   -    |    YES     | Checks the category assertion helper.
  14 | Category with Google annotation |   -   |   -    |    YES     | Checks ad text is ignored.
  15 | Incorrect category is rejected  |   -   |   -    |    YES     | Checks wrong text still fails.
+ 16 | Add review on product           |   -   |   -    |    YES     | Product review submission.
 ----|---------------------------------|-------|--------|------------|-------------------------------------------
-    | TOTAL TESTS                     |   3   |   5    |    15      |
+    | TOTAL TESTS                     |   3   |   5    |    16      |
 ```
 
 ## Spec file for each test
@@ -48,6 +49,7 @@ YES = the test runs in that suite
  13 | Category without annotations    | tests/specs/Product Category Validation.spec.ts
  14 | Category with Google annotation | tests/specs/Product Category Validation.spec.ts
  15 | Incorrect category is rejected  | tests/specs/Product Category Validation.spec.ts
+ 16 | Add review on product           | tests/specs/Add review on product.spec.ts
 ```
 
 ## How to run a suite
